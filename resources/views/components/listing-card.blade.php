@@ -5,12 +5,33 @@
     <div class="flex flex-col md:flex-row gap-5">
 
         {{-- Company logo --}}
+        @php
+    $colors = [
+        ['bg' => '#E8EEF8', 'text' => '#315A91'],
+        ['bg' => '#E8F3EC', 'text' => '#26734D'],
+        ['bg' => '#F5EAF0', 'text' => '#98456B'],
+        ['bg' => '#FFF3E0', 'text' => '#A65E00'],
+        ['bg' => '#EDE7F6', 'text' => '#673AB7'],
+    ];
+
+    $colorIndex = crc32(strtolower(trim($file->company))) % count($colors);
+    $companyColor = $colors[$colorIndex];
+@endphp
         <div class="flex-shrink-0">
+            @if($file->logo)
             <img
                 class="w-full h-40 md:w-40 md:h-40 object-contain rounded-lg bg-gray-50 p-2"
-                src="{{ $file->logo ? asset('storage/'.$file->logo) : asset('/images/no-image.png') }}"
-                alt="{{ $file->company }} logo"
+                src="{{ asset('storage/' . $file->logo) }}"
+                alt="{{ $file->company }}"
             />
+            @else
+    <div
+        class="w-full h-40 md:w-40 md:h-40 rounded-lg font-bold text-4xl flex items-center justify-center shrink-0"
+        style="background-color: {{ $companyColor['bg'] }}; color: {{ $companyColor['text'] }};"
+    >
+        {{ strtoupper(substr(trim($file->company), 0, 2)) }}
+    </div>
+@endif
         </div>
 
         {{-- Listing information --}}

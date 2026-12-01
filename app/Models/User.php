@@ -18,7 +18,13 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
-    protected $guarded = [];
+    protected $fillable = [
+                'name',
+                'email',
+                'password',
+                'role'
+
+    ];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -43,5 +49,14 @@ class User extends Authenticatable
 public function listings()
 {
     return $this->hasMany(listing::class, 'user_id');
+}
+public function isAdmin(){
+    return $this->role === 'admin';
+}
+public function isEmployer(){
+    return $this->role === 'employer';
+}
+public function isJobSeeker(){
+    return $this->role === 'job_seeker';
 }
 }

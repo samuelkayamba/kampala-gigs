@@ -20,11 +20,11 @@ class UserController extends Controller
     //Store a User
     public function store(Request $request){
        $formFields = $request->validate([
+    'role' => 'required|in:employer,job_seeker',
     'name' => ['required', 'string', 'min:3', 'max:255'],
     'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
     'password' => ['required', 'confirmed', 'min:6'],
 ]);
-
     //Hashing Password
         $formFields['password'] = bcrypt($formFields['password']);
     //creating New User

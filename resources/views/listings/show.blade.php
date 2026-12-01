@@ -1,7 +1,5 @@
 
 <x-layout>
-    @include('partials._search')
-
     <div class="max-w-5xl mx-auto px-4 py-6">
 
         {{-- Back button --}}
@@ -14,13 +12,34 @@
         <x-card>
 
             {{-- Company logo --}}
+            @php
+    $colors = [
+        ['bg' => '#E8EEF8', 'text' => '#315A91'],
+        ['bg' => '#E8F3EC', 'text' => '#26734D'],
+        ['bg' => '#F5EAF0', 'text' => '#98456B'],
+        ['bg' => '#FFF3E0', 'text' => '#A65E00'],
+        ['bg' => '#EDE7F6', 'text' => '#673AB7'],
+    ];
+
+    $colorIndex = crc32(strtolower(trim($Listing->company))) % count($colors);
+    $companyColor = $colors[$colorIndex];
+@endphp
             <div class="flex flex-col items-center text-center">
 
-                <img
-                    class="w-32 h-32 object-contain rounded-lg bg-gray-50 p-2 mb-5"
-                    src="{{ $Listing->logo ? asset('storage/'.$Listing->logo) : asset('/images/no-image.png') }}"
-                    alt="{{ $Listing->company }} logo"
-                />
+                @if($Listing->logo)
+    <img
+        class="w-full h-40 md:w-40 md:h-40 object-contain rounded-lg bg-gray-50 p-2"
+        src="{{ asset('storage/'.$Listing->logo) }}"
+        alt="{{ $Listing->company }} logo"
+    />
+@else
+    <div
+        class="w-full h-40 md:w-40 md:h-40 rounded-lg font-bold text-4xl flex items-center justify-center shrink-0"
+        style="background-color: {{ $companyColor['bg'] }}; color: {{ $companyColor['text'] }};"
+    >
+        {{ strtoupper(substr(trim($Listing->company), 0, 2)) }}
+    </div>
+@endif
 
                 {{-- Title and company --}}
                 <h1 class="text-3xl md:text-4xl font-extrabold text-[#123B32] mb-2">

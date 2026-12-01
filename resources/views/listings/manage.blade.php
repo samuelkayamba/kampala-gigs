@@ -7,7 +7,12 @@
 
             {{-- Page heading --}}
             <header class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
-
+                {{-- Back button --}}
+        <a href="/"
+            class="inline-block text-[#123B32] font-semibold mb-6 hover:text-[#E8B45A]">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to opportunities
+        </a>
                 <div>
                     <h1 class="text-3xl font-extrabold text-[#123B32]">
                         Manage Your Gigs
@@ -26,10 +31,90 @@
 
             </header>
 
-            {{-- Listings table --}}
             @unless ($listings->isEmpty())
 
-                <div class="overflow-x-auto">
+                {{-- MOBILE VIEW: Listing cards --}}
+                <div class="space-y-4 md:hidden">
+
+                    @foreach ($listings as $listing)
+
+                        <div class="border border-gray-200 rounded-xl p-4 shadow-sm">
+
+                            <h3 class="font-bold text-lg text-[#123B32] break-words">
+                                <a href="/List/{{ $listing->id }}">
+                                    {{ $listing->title }}
+                                </a>
+                            </h3>
+
+                            <p class="text-gray-600 mt-1">
+                                {{ $listing->company }}
+                            </p>
+
+                            <div class="flex flex-wrap items-center gap-2 mt-3 text-sm">
+
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full">
+                                    {{ $listing->district ?? 'Not specified' }}
+                                </span>
+
+                                @if ($listing->job_type)
+                                    <span class="bg-[#E8B45A] text-[#123B32] px-3 py-1 rounded-full font-semibold whitespace-nowrap">
+                                        {{ $listing->job_type }}
+                                    </span>
+                                @endif
+
+                            </div>
+
+                            {{-- Status --}}
+                            <div class="mt-4">
+                                @if ($listing->status === 'pending')
+                                    <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                        Pending
+                                    </span>
+                                @elseif ($listing->status === 'approved')
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                        Approved
+                                    </span>
+                                @elseif ($listing->status === 'rejected')
+                                    <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                        Rejected
+                                    </span>
+                                @endif
+                            </div>
+
+                            {{-- Actions --}}
+                            <div class="flex items-center gap-5 mt-5 pt-4 border-t border-gray-100">
+
+                                <a href="/List/{{ $listing->id }}/edit"
+                                    class="text-[#123B32] font-semibold hover:text-[#E8B45A]">
+                                    <i class="fa-solid fa-pencil"></i>
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                    action="/List/{{ $listing->id }}"
+                                    onsubmit="return confirm('Are you sure you want to delete this opportunity?')">
+
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit"
+                                        class="text-red-600 font-semibold hover:text-red-800">
+                                        <i class="fa-solid fa-trash"></i>
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    @endforeach
+
+                </div>
+
+                {{-- DESKTOP VIEW: Existing table --}}
+                <div class="hidden md:block overflow-x-auto">
 
                     <table class="w-full text-left border-collapse">
 
@@ -39,6 +124,7 @@
                                 <th class="p-4">Company</th>
                                 <th class="p-4">District</th>
                                 <th class="p-4">Job Type</th>
+                                <th class="p-4">Status</th>
                                 <th class="p-4 text-center rounded-r-lg">Actions</th>
                             </tr>
                         </thead>
@@ -49,7 +135,6 @@
 
                                 <tr class="border-b border-gray-200 hover:bg-gray-50">
 
-                                    {{-- Title --}}
                                     <td class="p-4 font-semibold text-[#123B32]">
                                         <a href="/List/{{ $listing->id }}"
                                             class="hover:text-[#E8B45A]">
@@ -57,20 +142,17 @@
                                         </a>
                                     </td>
 
-                                    {{-- Company --}}
                                     <td class="p-4 text-gray-600">
                                         {{ $listing->company }}
                                     </td>
 
-                                    {{-- District --}}
                                     <td class="p-4 text-gray-600">
                                         {{ $listing->district ?? 'Not specified' }}
                                     </td>
 
-                                    {{-- Job type --}}
                                     <td class="p-4">
-                                        @if($listing->job_type)
-                                            <span class="bg-[#E8B45A] text-[#123B32] px-3 py-1 rounded-full text-sm font-semibold">
+                                        @if ($listing->job_type)
+                                            <span class="bg-[#E8B45A] text-[#123B32] px-3 py-1 rounded-full text-sm font-semibold whitespace-nowrap">
                                                 {{ $listing->job_type }}
                                             </span>
                                         @else
@@ -80,10 +162,24 @@
                                         @endif
                                     </td>
 
-                                    {{-- Actions --}}
-                                    <td class="p-4">
+                                    <td class="p-4 whitespace-nowrap">
+                                        @if ($listing->status === 'pending')
+                                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">
+                                                Pending
+                                            </span>
+                                        @elseif ($listing->status === 'approved')
+                                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
+                                                Approved
+                                            </span>
+                                        @elseif ($listing->status === 'rejected')
+                                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">
+                                                Rejected
+                                            </span>
+                                        @endif
+                                    </td>
 
-                                        <div class="flex justify-center items-center gap-4">
+                                    <td class="p-4">
+                                        <div class="flex justify-center items-center gap-4 whitespace-nowrap">
 
                                             <a href="/List/{{ $listing->id }}/edit"
                                                 class="text-[#123B32] hover:text-[#E8B45A] font-semibold">
@@ -107,7 +203,6 @@
                                             </form>
 
                                         </div>
-
                                     </td>
 
                                 </tr>
@@ -118,6 +213,11 @@
 
                     </table>
 
+                </div>
+
+                {{-- Pagination --}}
+                <div class="mt-6">
+                    {{ $listings->links() }}
                 </div>
 
             @else

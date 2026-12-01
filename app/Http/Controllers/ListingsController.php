@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\listing;
+use App\Models\User;
 use CreateListingsTable;
 use Dom\Text;
 use Illuminate\Support\Facades\Auth;
@@ -23,13 +24,13 @@ class ListingsController extends BaseController
    // showing all records ordered by newest first
     public function index()
     {
-        $files = listing::latest()
+        $files = listing::where('status', 'approved')
+    ->latest()
     ->filter(request(['tag', 'search', 'district', 'job_type']))
     ->paginate(6)
     ->withQueryString();
         return view('listings.index', compact('files'));
     }
-
     //Creating a List
        public function create(){
 
@@ -38,7 +39,16 @@ class ListingsController extends BaseController
        // showing single record/list depending on its id
    public function show(Listing $Listing)
 {
+    //It avoids revealing that an unpublished listing exists even when someone guesses that URL and visit it directly.its only visible to owner/admin
+$user = Auth::user();
 
+if (
+    $Listing->status !== 'approved' &&
+    $Listing->user_id != Auth::id() &&
+    !($user instanceof User && $user->isAdmin())
+) {
+    abort(404);
+}
     return view('listings.show', compact('Listing'));
 }
 //Store a List
@@ -58,7 +68,11 @@ class ListingsController extends BaseController
         'whatsapp_number' => ['nullable','regex:/^(?:\+256|0)7[0-9]{8}$/',],
     ]);
     $formFields['website'] = $formFields['website'] ?? '';
-
+    //setting the explicit status & should also associate the listing with the logged-in employer
+    $formFields['status'] = 'pending';
+    //associating the listing with the logged-in employer:
+    $formFields['user_id'] = auth()->id();
+//storing image
     if ($request->hasFile('logo')) {
         $formFields['logo'] = $request->file('logo')->store('logos', 'public');
     }
@@ -75,8 +89,6 @@ $listing = $user->listings()->create($formFields);
         'The Gig is successfully Posted!'
     );
 }
-
-
 
 // Show Edit form
 public function edit(int $id)
@@ -98,7 +110,6 @@ public function update(Request $request, Listing $Listing)
     if ((int) $Listing->user_id !== (int) auth()->id()) {
         abort(403, 'Unauthorised Action');
     }
-
     $formFields = $request->validate([
         'company' => ['required'],
         'title' => ['required'],
@@ -131,7 +142,8 @@ $formFields['website'] = $formFields['website'] ?? '';
     if ($request->hasFile('logo')) {
         $formFields['logo'] = $request->file('logo')->store('logos', 'public');
     }
-
+    //editing an approved listing sends it back for review just after validation and authorization
+    $formFields['status'] = 'pending';
     $Listing->update($formFields);
 
     return redirect('/')
@@ -150,8 +162,13 @@ $formFields['website'] = $formFields['website'] ?? '';
 }
 
                 //Manage Listings
-                public function manage(){
+                public function manage()
+{
+    // Employers only see their own listings
+    $listings = listing::where('user_id', auth()->id())
+        ->latest()
+        ->paginate(10);
 
-                    return view('listings.manage',['listings'=>auth()->user()->listings()->get()]);
-                }
+    return view('listings.manage', compact('listings'));
+}
         }

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,29 +35,47 @@
             <ul class="flex flex-wrap items-center gap-4 text-sm md:text-base font-medium">
 
                 @auth
-                    <li class="text-gray-600">
-                        Welcome, {{ auth()->user()->name }}
-                    </li>
 
-                    <li>
-                        <a href="/listings/manage"
-                            class="text-[#123B32] hover:text-[#E8B45A]">
-                            <i class="fa-solid fa-gear"></i>
-                            Manage Listings
-                        </a>
-                    </li>
+    {{-- Welcome message --}}
+    <li class="text-gray-600">
+        Welcome, {{ auth()->user()->name }}
+    </li>
 
-                    <li>
-                        <form class="inline" method="POST" action="/logout">
-                            @csrf
-                            <button type="submit"
-                                class="text-[#123B32] hover:text-red-600">
-                                <i class="fa-solid fa-door-closed"></i>
-                                Logout
-                            </button>
-                        </form>
-                    </li>
-                @else
+    {{-- Admin navigation --}}
+    @if(auth()->user()->isAdmin())
+        <li>
+            <a href="{{ route('admin.listings.index') }}"
+                class="text-[#123B32] hover:text-[#E8B45A]">
+                <i class="fa-solid fa-shield-halved"></i>
+                Admin Dashboard
+            </a>
+        </li>
+    @endif
+
+    {{-- Employer navigation --}}
+    @if(auth()->user()->isEmployer())
+        <li>
+            <a href="/listings/manage"
+                class="text-[#123B32] hover:text-[#E8B45A]">
+                <i class="fa-solid fa-gear"></i>
+                Manage Listings
+            </a>
+        </li>
+    @endif
+
+    {{-- Logout --}}
+    <li>
+        <form class="inline" method="POST" action="/logout">
+            @csrf
+            <button type="submit"
+                class="text-[#123B32] hover:text-red-600">
+                <i class="fa-solid fa-door-closed"></i>
+                Logout
+            </button>
+        </form>
+    </li>
+
+@else
                     <li>
                         <a href="/register"
                             class="text-[#123B32] hover:text-[#E8B45A]">
@@ -95,10 +112,9 @@
             </p>
 
             @auth
-                <a href="/List/create"
+                 <a href="/List/create"
                     class="bg-[#E8B45A] text-[#123B32] font-bold py-2 px-5 rounded-lg hover:bg-white transition">
-                    <i class="fa-solid fa-plus"></i>
-                    Post an Opportunity
+                    <i class="fa-solid fa-plus"></i>post an opportunity
                 </a>
             @else
                 <a href="/register"

@@ -24,6 +24,7 @@ class listing extends Model
     'tags',
     'description',
     'logo',
+    'status',
 ];
     // Telling Laravel to use ListingFactory regardless of lowercase model nam
     protected static function newFactory()
@@ -83,5 +84,16 @@ class listing extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
-
+    //status helper method1
+    public function isApproved(){
+        return $this->status === 'approved';
+    }
+    //status helper method2
+    public function isPending(){
+        return $this->status === 'pending';
+    }
+    //status helper method2
+    public function isRejected(){
+        return $this->status === 'rejected';
+    }
 }

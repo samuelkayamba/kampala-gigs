@@ -75,7 +75,7 @@
                         <div class="mb-6">
                             <button
                                 type="submit"
-                                class="bg-laravel text-white rounded py-2 px-4 hover:bg-black"
+                                class="bg-[#123B32] text-white rounded py-2 px-4 hover:bg-[#1D594B] transition"
                             >
                                 Sign Up
                             </button>

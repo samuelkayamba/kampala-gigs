@@ -1,5 +1,5 @@
 
-@section('title', 'LaraGigs | Latest Listings')
+@section('title', 'Kampala Gigs')
 <x-layout>
 @include('partials._hero')
 @include('partials._search')
