@@ -10,6 +10,32 @@ I used the original job-listing application as a starting point and extended it 
 
 The project has been developed in stages, with each sprint adding and testing a new part of the application.
 
+## Screenshots
+
+The following screenshots show the main areas of the application, including public job listings, the job seeker workflow, employer management and admin moderation.
+
+
+### 1. Public Job Listings
+![Public Job Listings](screenshots/01-job-listings.png)
+
+### 2. Job Details
+![Job Details](screenshots/02-job-details.png)
+
+### 3. Job Seeker - Application Form
+![Application Form](screenshots/03-application-form.png)
+
+### 4. Job Seeker - Application History
+![Application History](screenshots/04-application-history.png)
+
+### 5. Admin - Listing Moderation
+![Admin Moderation](screenshots/05-admin-moderation.png)
+
+### 6. Employer - Job Management
+![Employer Job Management](screenshots/06-employer-jobs-management.png)
+
+### 7. Employer - Applicant Management
+![Employer Applicant Management](screenshots/07-employer-applicant-mgt.png)
+
 ## Features
 
 ### Job Listings
