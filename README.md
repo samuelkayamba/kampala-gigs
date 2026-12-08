@@ -1,64 +1,299 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Kampala Gigs
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Kampala Gigs is a Uganda-focused job and short-gig marketplace built with Laravel 8. The goal is to make it easier for people in Uganda to find local employment opportunities and short-term work.
 
-## About Laravel
+## Background
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This project started as a learning project based on the Laravel LaraGigs tutorial by Traversy Media.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+I used the original job-listing application as a starting point and extended it with features such as user roles, listing moderation and a job application workflow. I also adapted the project to include Ugandan locations, job categories, job types and salary information in Ugandan Shillings (UGX).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The project has been developed in stages, with each sprint adding and testing a new part of the application.
 
-## Learning Laravel
+## Screenshots
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The following screenshots show the main areas of the application, including public job listings, the job seeker workflow, employer management and admin moderation.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Laravel Sponsors
+### 1. Public Job Listings
+![Public Job Listings](screenshots/01-job-listings.png)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### 2. Job Details
+![Job Details](screenshots/02-job-details.png)
 
-### Premium Partners
+### 3. Job Seeker - Application Form
+![Application Form](screenshots/03-application-form.png)
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### 4. Job Seeker - Application History
+![Application History](screenshots/04-application-history.png)
 
-## Contributing
+### 5. Admin - Listing Moderation
+![Admin Moderation](screenshots/05-admin-moderation.png)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 6. Employer - Job Management
+![Employer Job Management](screenshots/06-employer-jobs-management.png)
 
-## Code of Conduct
+### 7. Employer - Applicant Management
+![Employer Applicant Management](screenshots/07-employer-applicant-mgt.png)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Features
 
-## Security Vulnerabilities
+### Job Listings
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Browse available job listings.
+- View individual listing details.
+- Filter listings using search and tags.
+- Create, edit, delete and manage listings according to user permissions.
+- Store Uganda-specific information, including district, job type, salary and WhatsApp contact number.
+
+### User Roles and Access Control
+
+The application supports three user roles:
+
+| Role | Responsibilities |
+|---|---|
+| Admin | Review, approve and reject job listings. |
+| Employer | Create and manage listings and review applications. |
+| Job Seeker | Browse opportunities, apply for jobs and view application history. |
+
+Role-based middleware protects restricted application routes.
+
+### Listing Moderation
+
+- Newly created listings require approval.
+- Administrators can approve or reject listings.
+- Only approved listings are publicly visible.
+- Editing an approved listing returns it to pending moderation.
+
+### Job Applications
+
+- Job seekers can apply for approved listings.
+- Duplicate applications are prevented.
+- Job seekers can view their application history.
+- Employers can view applications submitted to their own listings.
+- Employers can view applicant details and update application statuses.
+- Application statuses include pending, shortlisted, accepted and rejected.
+- Ownership checks prevent employers from accessing applications belonging to other employers.
+
+## Uganda-Specific Features
+
+### Job Types
+
+- Full-time
+- Short Gig
+- Internship
+
+### Listing Categories
+
+- Technology
+- Design
+- Construction
+- Delivery
+- Hospitality
+- Sales
+- Administration
+- Education
+- Other
+
+### Location Support
+
+The application includes Kampala's five divisions and other Ugandan locations, including Wakiso, Mukono, Jinja, Mbarara, Masaka, Gulu, Mbale, Lira, Arua and Hoima.
+
+Salary information is represented in UGX (Ugandan Shillings).
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| PHP | Backend programming language |
+| Laravel 8 | PHP web application framework |
+| SQLite | Local development database |
+| MySQL | Database option in the example environment configuration |
+| HTML and CSS | Frontend structure and styling |
+| JavaScript | Frontend functionality |
+| Laravel Mix 6 | Frontend asset compilation |
+| PHPUnit 9 | Automated testing |
+
+## Getting Started
+
+### Requirements
+
+- PHP version supported by the project's Composer constraints.
+- Composer
+- Node.js and npm, for frontend asset compilation.
+- SQLite for the documented local development setup.
+
+The project was developed and tested using PHP 7.3.24 and Laravel 8.83.29.
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd LaraGigs
+```
+
+Replace `YOUR_REPOSITORY_URL` with the actual repository URL.
+
+### 2. Install PHP dependencies
+
+```bash
+composer install
+```
+
+### 3. Configure environment variables
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+### 4. Configure SQLite
+
+The example environment file defaults to MySQL. For the documented SQLite development setup, create the database file:
+
+```bash
+touch database/database.sqlite
+```
+
+Update the database settings in `.env`:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+Remove or comment out the MySQL-specific database settings if present.
+
+### 5. Run database migrations
+
+```bash
+php artisan migrate
+```
+
+### 6. Generate sample data (optional)
+
+```bash
+php artisan db:seed
+```
+
+The current `ListingSeeder` generates 20 sample listings through the listing factory. The factory also creates associated users.
+
+These are development sample records, not real job opportunities or documented demo accounts.
+
+### 7. Install and compile frontend assets
+
+Install frontend dependencies:
+
+```bash
+npm install
+```
+
+Compile assets for development:
+
+```bash
+npm run dev
+```
+
+For production asset compilation:
+
+```bash
+npm run prod
+```
+
+Laravel Mix compiles:
+
+- `resources/js/app.js` into `public/js`.
+- `resources/css/app.css` into `public/css`.
+
+### 8. Start the development server
+
+```bash
+php artisan serve
+```
+
+Open the local address displayed by Laravel, usually:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Running Tests
+
+The project uses PHPUnit for automated testing.
+
+Run the complete test suite:
+
+```bash
+vendor/bin/phpunit --configuration phpunit.xml tests
+```
+
+### Latest verified test result
+
+- **44 tests passed**
+- **84 assertions**
+- **0 failures**
+- **PHPUnit 9.6.38**
+
+### Test coverage includes
+
+- Listing authorization
+- Listing filtering
+- Listing moderation
+- Registration role restrictions
+- Job seeker application submission
+- Duplicate application prevention
+- Job seeker application history
+- Employer application access and ownership
+- Application status updates
+- Job application relationships
+
+## Project Structure
+
+```text
+LaraGigs/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Middleware/
+│   └── Models/
+├── config/
+│   └── gigs.php
+├── database/
+│   ├── factories/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+│   └── web.php
+├── tests/
+│   ├── Feature/
+│   └── Unit/
+├── composer.json
+├── package.json
+├── phpunit.xml
+└── webpack.mix.js
+```
+
+## Development Progress
+
+I developed the application in three main stages:
+
+- **Sprint 1:** Built the core job-listing application using the LaraGigs tutorial as a starting point.
+- **Sprint 2:** Added user roles, authorization and listing moderation.
+- **Sprint 3:** Added job application submission, application history and employer application management.
+
+## Future Improvements
+
+There are still areas I would like to work on:
+
+- Add email notifications when an application status changes.
+- Improve job search with more filtering options, including district and job type.
+- Build separate dashboards for employers and job seekers.
+- Add employer and job seeker profile management.
+- Prepare the application for production deployment.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+No project-specific license file is currently included.
