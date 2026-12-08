@@ -62,7 +62,7 @@
                                     </span>
                                 @endif
 
-                            </div>
+                                </div>
 
                             {{-- Status --}}
                             <div class="mt-4">
@@ -80,9 +80,14 @@
                                     </span>
                                 @endif
                             </div>
-
+                              {{--view applications of this listing--}}
+                              <div class="mt-2 pt-2">
+                            <a href="{{ route('employer.applications.index', $listing) }}" class="bg-[#123B32] text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                     View Applications
+                            </a>
+                              </div>
                             {{-- Actions --}}
-                            <div class="flex items-center gap-5 mt-5 pt-4 border-t border-gray-100">
+                            <div class="flex items-center gap-5 mt-2 pt-2 border-t border-gray-100">
 
                                 <a href="/List/{{ $listing->id }}/edit"
                                     class="text-[#123B32] font-semibold hover:text-[#E8B45A]">
@@ -201,6 +206,10 @@
                                                 </button>
 
                                             </form>
+                                            {{--view applications of this listing--}}
+                                            <a href="{{ route('employer.applications.index', $listing) }}" class="bg-[#123B32] text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                                View Applications <i class="fa-solid fa-arrow-right"></i>
+                                            </a>
 
                                         </div>
                                     </td>

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\EmployerApplicationController;
+use App\Http\Controllers\JobApplicationController;
 use Illuminate\Session\Store;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ListingsController;
@@ -27,6 +29,12 @@ Route::get('/admin/listings',[AdminController::class,'index'])->name('admin.list
 Route::patch('/admin/listings/{listing}/approve',[AdminController::class,'approve'])->name('admin.listings.approve');
 Route::patch('/admin/listings/{listing}/reject',[AdminController::class,'reject'])->name('admin.listings.reject');
 });
+//employer only application dashboard route with middleware
+Route::middleware(['auth','role:employer'])->group(function(){
+Route::get('/employer/listings/{listing}/applications',[EmployerApplicationController::class,'index'])->name('employer.applications.index');
+Route::get('/employer/applications/{application}',[EmployerApplicationController::class,'show'])->name('employer.applications.show');
+Route::patch('/employer/applications/{application}/status',[EmployerApplicationController::class,'updateStatus'])->name('employer.applications.updateStatus');
+});
 //grouped admin and employer only shared routes with middleware
 Route::middleware(['auth','role:employer,admin'])->group(function(){
 //show create form
@@ -41,7 +49,15 @@ Route::put('/List/{Listing}', [ListingsController::class, 'update']);
 Route::delete('/List/{Listing}', [ListingsController::class, 'destroy']);
 // Manage Listings
 Route::get('/listings/manage', [ListingsController::class, 'manage']);
-// User Logging Out
+});
+//grouped routes with auth & role middleware for those who are only Job_Seekers
+Route::middleware(['auth','role:job_seeker'])->group(function(){
+    Route::get('/jobs/{listing}/apply',[JobApplicationController::class,'create'])->name('applications.create');
+    Route::post('/jobs/{listing}/apply',[JobApplicationController::class,'store'])->name('applications.store');
+    Route::get('/my-applications',[JobApplicationController::class,'index'])->name('applications.index');
+});
+//grouped routes with auth & role middleware for admin,jobseeker,employer.
+Route::middleware(['auth','role:admin,employer,job_seeker,'])->group(function(){
 Route::post('/logout',[UserController::class, 'logout']);
 });
 //grouped routes with guest middleware for those who are only guests

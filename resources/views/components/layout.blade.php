@@ -63,6 +63,17 @@
         </li>
     @endif
 
+    {{-- jobseeker navigation --}}
+    @if(auth()->user()->isJobSeeker())
+        <li>
+            <a href="/my-applications"
+                class="text-[#123B32] hover:text-[#E8B45A]">
+                <i class="fa-solid fa-file"></i>
+                Track My Applications
+            </a>
+        </li>
+    @endif
+
     {{-- Logout --}}
     <li>
         <form class="inline" method="POST" action="/logout">

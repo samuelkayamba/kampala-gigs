@@ -26,7 +26,7 @@ class listing extends Model
     'logo',
     'status',
 ];
-    // Telling Laravel to use ListingFactory regardless of lowercase model nam
+    // Telling Laravel to use ListingFactory regardless of lowercase model name
     protected static function newFactory()
     {
         return ListingFactory::new();
@@ -78,7 +78,10 @@ class listing extends Model
 
     return $query;
 }
-
+    //JobApplication relationship
+    public function applications(){
+        return $this->hasMany(JobApplication::class);
+    }
     // A listing belongs to one user
     public function user()
     {

@@ -102,6 +102,8 @@
             </div>
 
             <hr class="my-6">
+             @auth
+    @if (auth()->user()->role === 'job_seeker')
 
             {{-- Employer contact --}}
             <div class="text-center">
@@ -109,6 +111,11 @@
                 <h2 class="text-2xl font-bold text-[#123B32] mb-5">
                     Interested in this opportunity?
                 </h2>
+
+                 <a href="{{ route('applications.create', $Listing->id) }}"
+           class="bg-blue-500 text-white px-4 py-2 rounded font-semibold hover:opacity-70 transition">
+            Apply Now
+        </a>
 
                 @if($Listing->email)
                     <a
@@ -155,6 +162,8 @@
                 @endif
 
             </div>
+                @endif
+@endauth
 
         </x-card>
 

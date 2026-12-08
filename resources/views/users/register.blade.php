@@ -23,6 +23,29 @@
                             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
                             @enderror
                         </div>
+                        <div class="mb-6">
+    <label for="role" class="inline-block text-lg mb-2">
+        I want to
+    </label>
+
+    <select
+        name="role"
+        id="role"
+        class="border border-gray-200 rounded p-2 w-full"
+    >
+        <option value="">Select account type</option>
+        <option value="employer" {{ old('role') == 'employer' ? 'selected' : '' }}>
+            Hire workers
+        </option>
+        <option value="job_seeker" {{ old('role') == 'job_seeker' ? 'selected' : '' }}>
+            Find work
+        </option>
+    </select>
+
+    @error('role')
+        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+    @enderror
+</div>
 
                         <div class="mb-6">
                             <label for="email" class="inline-block text-lg mb-2"

@@ -1,10 +1,10 @@
 <x-layout>
-<x-card class=" p-10 max-w-lg mx-auto mt-24">
+<x-card class=" p-10 max-w-lg mx-auto mt-8">
                     <header class="text-center">
                         <h2 class="text-2xl font-bold uppercase mb-1">
                             Create a Gig
                         </h2>
-                        <p class="mb-4">Post a gig to find a developer</p>
+                        <p class="mb-4">Post a gig to find a worker</p>
                     </header>
 
                     <form method="POST" action="/List" enctype="multipart/form-data">
@@ -232,13 +232,14 @@
                         </div>
 
                         <div class="mb-6">
+                            <button>
+                            <a href="/" class="text-black py-2 px-4 mr-4"> <i class="fa-solid fa-arrow-left"></i>Back </a>
+                        </button>
                             <button
                                 class="bg-[#123B32] text-white rounded-lg py-2 px-4 hover:bg-[#1D594B]"
                             >
                                 Create Gig
                             </button>
-
-                            <a href="/" class="text-black ml-4"> Back </a>
                         </div>
                     </form>
                 </x-card>

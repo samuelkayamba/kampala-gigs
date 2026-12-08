@@ -68,7 +68,7 @@ if (
         'whatsapp_number' => ['nullable','regex:/^(?:\+256|0)7[0-9]{8}$/',],
     ]);
     $formFields['website'] = $formFields['website'] ?? '';
-    //setting the explicit status & should also associate the listing with the logged-in employer
+    //setting the explicit status
     $formFields['status'] = 'pending';
     //associating the listing with the logged-in employer:
     $formFields['user_id'] = auth()->id();
@@ -80,7 +80,6 @@ if (
     // Save the listing under the currently logged-in user
   /** @var \App\Models\User $user */
 $user = Auth::user();
-
 $listing = $user->listings()->create($formFields);
 
 //dd($listing->toArray());

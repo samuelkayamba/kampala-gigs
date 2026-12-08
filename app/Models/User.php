@@ -44,7 +44,11 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
-
+    //JobApplication relationship
+    public function jobApplications()
+    {
+        return $this->hasMany(JobApplication::class);
+    }
     // A user can have many listings
 public function listings()
 {
