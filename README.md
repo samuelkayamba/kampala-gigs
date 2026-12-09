@@ -216,9 +216,7 @@ php artisan serve
 
 Open the local address displayed by Laravel, usually:
 
-```text
 http://127.0.0.1:8000
-```
 
 ## Running Tests
 
@@ -249,6 +247,11 @@ vendor/bin/phpunit --configuration phpunit.xml tests
 - Employer application access and ownership
 - Application status updates
 - Job application relationships
+- Authentication and login security
+- Login throttling
+- Session regeneration and logout
+- Registration password validation
+
 
 ## Project Structure
 
@@ -282,11 +285,12 @@ LaraGigs/
 
 ## Development Progress
 
-I developed the application in three main stages:
+I developed the application in four main stages:
 
 - **Sprint 1:** Built the core job-listing application using the LaraGigs tutorial as a starting point.
 - **Sprint 2:** Added user roles, authorization and listing moderation.
 - **Sprint 3:** Added job application submission, application history and employer application management.
+- **Sprint 4:** Reviewed authentication security, database relationships and constraints, query performance, and production readiness. Added authentication tests and database indexes.
 
 ## Future Improvements
 
