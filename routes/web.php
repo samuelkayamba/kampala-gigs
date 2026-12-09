@@ -3,7 +3,6 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\EmployerApplicationController;
 use App\Http\Controllers\JobApplicationController;
-use Illuminate\Session\Store;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ListingsController;
 use App\Http\Controllers\UserController;
@@ -57,9 +56,8 @@ Route::middleware(['auth','role:job_seeker'])->group(function(){
     Route::get('/my-applications',[JobApplicationController::class,'index'])->name('applications.index');
 });
 //grouped routes with auth & role middleware for admin,jobseeker,employer.
-Route::middleware(['auth','role:admin,employer,job_seeker,'])->group(function(){
-Route::post('/logout',[UserController::class, 'logout']);
-});
+Route::post('/logout', [UserController::class, 'logout'])
+    ->middleware('auth');
 //grouped routes with guest middleware for those who are only guests
 Route::middleware(['guest'])->group(function(){
     //Show Registration Form

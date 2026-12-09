@@ -128,11 +128,9 @@ The project was developed and tested using PHP 7.3.24 and Laravel 8.83.29.
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd LaraGigs
+git clone https://github.com/samuelkayamba/kampala-gigs.git
+cd kampala-gigs
 ```
-
-Replace `YOUR_REPOSITORY_URL` with the actual repository URL.
 
 ### 2. Install PHP dependencies
 
@@ -149,7 +147,7 @@ php artisan key:generate
 
 ### 4. Configure SQLite
 
-The example environment file defaults to MySQL. For the documented SQLite development setup, create the database file:
+The example environment file is configured to use SQLite. Create the database file before running migrations:
 
 ```bash
 touch database/database.sqlite
@@ -169,7 +167,13 @@ Remove or comment out the MySQL-specific database settings if present.
 php artisan migrate
 ```
 
-### 6. Generate sample data (optional)
+### 6. Create the public storage link
+
+```bash
+php artisan storage:link
+```
+
+### 7. Generate sample data (optional)
 
 ```bash
 php artisan db:seed
@@ -179,7 +183,7 @@ The current `ListingSeeder` generates 20 sample listings through the listing fac
 
 These are development sample records, not real job opportunities or documented demo accounts.
 
-### 7. Install and compile frontend assets
+### 8. Install and compile frontend assets
 
 Install frontend dependencies:
 
@@ -204,7 +208,7 @@ Laravel Mix compiles:
 - `resources/js/app.js` into `public/js`.
 - `resources/css/app.css` into `public/css`.
 
-### 8. Start the development server
+### 9. Start the development server
 
 ```bash
 php artisan serve
@@ -228,8 +232,8 @@ vendor/bin/phpunit --configuration phpunit.xml tests
 
 ### Latest verified test result
 
-- **44 tests passed**
-- **84 assertions**
+- **53 tests passed**
+- **133 assertions**
 - **0 failures**
 - **PHPUnit 9.6.38**
 
@@ -287,10 +291,9 @@ I developed the application in three main stages:
 ## Future Improvements
 
 There are still areas I would like to work on:
-
-- Add email notifications when an application status changes.
 - Improve job search with more filtering options, including district and job type.
-- Build separate dashboards for employers and job seekers.
+- Mobile Money and Featured Listings
+- Add email notifications when an application status changes.
 - Add employer and job seeker profile management.
 - Prepare the application for production deployment.
 

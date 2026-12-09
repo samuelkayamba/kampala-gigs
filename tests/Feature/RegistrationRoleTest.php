@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Support\Facades\Hash;
 use App\Models\listing;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -81,4 +82,48 @@ class RegistrationRoleTest extends TestCase
     'role' => 'job_seeker',
 ]);
     }
+    public function test_registered_user_password_is_hashed()
+{
+    $registrationData = [
+        'name' => 'Samuel',
+        'email' => 'samuel@example.com',
+        'password' => 'MySecurePassword123',
+        'password_confirmation' => 'MySecurePassword123',
+        'role' => 'employer',
+    ];
+
+    $this->post('/users', $registrationData);
+
+    $user = User::where('email', 'samuel@example.com')->first();
+
+    $this->assertNotNull($user);
+
+    $this->assertNotEquals(
+        'MySecurePassword123',
+        $user->password
+    );
+
+    $this->assertTrue(
+        Hash::check('MySecurePassword123', $user->password)
+    );
+}
+
+public function test_registration_rejects_passwords_shorter_than_eight_characters()
+{
+    $registrationData = [
+        'name' => 'Samuel',
+        'email' => 'shortpassword@example.com',
+        'password' => '1234567',
+        'password_confirmation' => '1234567',
+        'role' => 'employer',
+    ];
+
+    $response = $this->post('/users', $registrationData);
+
+    $response->assertSessionHasErrors('password');
+
+    $this->assertDatabaseMissing('users', [
+        'email' => 'shortpassword@example.com',
+    ]);
+}
 }

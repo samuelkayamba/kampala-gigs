@@ -17,9 +17,11 @@
                                 >Email</label
                             >
                             <input
+                                id="email"
                                 type="email"
+                                name="email"
+                                value="{{ old('email') }}"
                                 class="border border-gray-200 rounded p-2 w-full"
-                                name="email" value="{{old('email')}}"
                             />
                              @error('email')
                             <p class="text-red-500 text-xs mt-1">{{$message}}</p>
@@ -31,12 +33,13 @@
                                 >Password</label
                             >
                             <input
+                                id="password"
                                 type="password"
-                                class="border border-gray-200 rounded p-2 w-full"
                                 name="password"
+                                class="border border-gray-200 rounded p-2 w-full"
                             />
                              @error('password')
-                            <p class="text-red-500 text-xs mt-1"></p>
+                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
