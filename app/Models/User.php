@@ -63,4 +63,8 @@ public function isEmployer(){
 public function isJobSeeker(){
     return $this->role === 'job_seeker';
 }
+
+public function payments(){
+    return $this->hasMany(Payment::class);
+}
 }

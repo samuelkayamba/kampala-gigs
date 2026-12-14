@@ -74,6 +74,13 @@
                                     <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
                                         Approved
                                     </span>
+
+                                   <a href="{{ route('payments.checkout', ['listingId' => $listing->id]) }}"
+                                         class="inline-flex items-center justify-center bg-[#E8B45A] text-[#123B32] mt-2 px-3 py-2 rounded-full font-semibold text-sm whitespace-nowrap hover:bg-[#d9a644] transition">
+                                         <i class="fa-solid fa-star mr-1"></i>
+                                             Feature This Gig — UGX 10,000
+                                    </a>
+
                                 @elseif ($listing->status === 'rejected')
                                     <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">
                                         Rejected
@@ -176,6 +183,13 @@
                                             <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
                                                 Approved
                                             </span>
+
+                                    <a href="{{ route('payments.checkout', ['listingId' => $listing->id]) }}"
+                                         class="inline-flex items-center justify-center bg-[#E8B45A] text-[#123B32] mt-2 px-3 py-2 rounded-full font-semibold text-sm whitespace-nowrap hover:bg-[#d9a644] transition">
+                                             <i class="fa-solid fa-star mr-1"></i>
+                                                    Feature This Gig — UGX 10,000
+                                    </a>
+
                                         @elseif ($listing->status === 'rejected')
                                             <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">
                                                 Rejected

@@ -10,6 +10,15 @@ use Illuminate\Database\Eloquent\Model;
 class listing extends Model
 {
     use HasFactory;
+  /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'featured_until' => 'datetime',
+    ];
+
     protected $fillable = [
     'user_id',
     'company',
@@ -98,5 +107,14 @@ class listing extends Model
     //status helper method2
     public function isRejected(){
         return $this->status === 'rejected';
+    }
+    //Featured helper method
+    public function isFeatured(){
+        return $this->featured_until !== null
+            && $this->featured_until->isFuture();
+    }
+
+    public function payments(){
+        return $this->hasMany(Payment::class);
     }
 }

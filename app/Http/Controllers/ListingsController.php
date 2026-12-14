@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\listing;
 use App\Models\User;
-use CreateListingsTable;
-use Dom\Text;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Auth\Events\Validated;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -13,10 +11,7 @@ use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller as BaseController;
-use Illuminate\Support\Facades\Redirect;
 use Illuminate\Validation\Rule;
-use PharIo\Manifest\Email;
-use Symfony\Contracts\Service\Attribute\Required;
 
 class ListingsController extends BaseController
 {
@@ -24,9 +19,13 @@ class ListingsController extends BaseController
    // showing all records ordered by newest first
     public function index()
     {
-        $files = listing::where('status', 'approved')
-    ->latest()
+        $files = listing::query()
+    ->where('status', 'approved')
     ->filter(request(['tag', 'search', 'district', 'job_type']))
+    ->orderByRaw(
+        'CASE WHEN featured_until > CURRENT_TIMESTAMP THEN 1 ELSE 0 END DESC'
+    )
+    ->orderBy('created_at', 'desc')
     ->paginate(6)
     ->withQueryString();
         return view('listings.index', compact('files'));

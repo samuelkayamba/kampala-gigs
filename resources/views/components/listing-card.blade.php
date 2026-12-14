@@ -44,6 +44,13 @@
                 </a>
             </h3>
 
+            {{-- isFeatured --}}
+            @if($file->isFeatured())
+                <span class="inline-flex rounded bg-yellow-100 px-2 py-1 text-xs font-semibold text-yellow-800">
+                Featured
+                </span>
+            @endif
+
             {{-- Company --}}
             <div class="text-lg font-semibold text-gray-700 mt-1 mb-3">
                 {{ $file->company }}

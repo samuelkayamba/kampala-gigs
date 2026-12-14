@@ -2,11 +2,11 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <x-card class="p-5 sm:p-8">
              {{-- Back button --}}
-            <a href="/"
-                class="inline-flex items-center gap-2 text-[#123B32] font-semibold mb-6 hover:text-[#E8B45A] transition-colors">
-                <i class="fa-solid fa-arrow-left"></i>
-                Back
-            </a>
+            <a href="{{ route('listings.index') }}"
+       class="inline-flex items-center gap-2 text-[#123B32] font-semibold hover:text-[#E8B45A] transition-colors">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+    </a>
 
             <div class="border-b border-gray-100 pb-5 mb-5 space-y-1.5">
                 <h1 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
