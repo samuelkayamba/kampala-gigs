@@ -14,7 +14,6 @@ The project has been developed in stages, with each sprint adding and testing a 
 
 The following screenshots show the main areas of the application, including public job listings, the job seeker workflow, employer management and admin moderation.
 
-
 ### 1. Public Job Listings
 ![Public Job Listings](screenshots/01-job-listings.png)
 
@@ -50,11 +49,10 @@ The following screenshots show the main areas of the application, including publ
 
 The application supports three user roles:
 
-| Role | Responsibilities |
-|---|---|
-| Admin | Review, approve and reject job listings. |
-| Employer | Create and manage listings and review applications. |
-| Job Seeker | Browse opportunities, apply for jobs and view application history. |
+| Role | Responsibilities
+| Admin | Review, approve and reject job listings.
+| Employer | Create and manage listings and review applications.
+| Job Seeker | Browse opportunities, apply for jobs and view application history.
 
 Role-based middleware protects restricted application routes.
 
@@ -74,6 +72,14 @@ Role-based middleware protects restricted application routes.
 - Employers can view applicant details and update application statuses.
 - Application statuses include pending, shortlisted, accepted and rejected.
 - Ownership checks prevent employers from accessing applications belonging to other employers.
+
+### Featured Listings and Payments
+
+- Employers can pay to feature their own approved listings.
+- Flutterwave sandbox Mobile Money integration.
+- Successful verified payments activate featured status for seven days.
+- Payment records track pending, successful and failed transactions.
+- Webhook signature validation and duplicate-payment protection.
 
 ## Uganda-Specific Features
 
@@ -104,15 +110,14 @@ Salary information is represented in UGX (Ugandan Shillings).
 ## Technology Stack
 
 | Technology | Purpose |
-|---|---|
-| PHP | Backend programming language |
-| Laravel 8 | PHP web application framework |
-| SQLite | Local development database |
-| MySQL | Database option in the example environment configuration |
-| HTML and CSS | Frontend structure and styling |
-| JavaScript | Frontend functionality |
-| Laravel Mix 6 | Frontend asset compilation |
-| PHPUnit 9 | Automated testing |
+| PHP | Backend programming language
+| Laravel 8 | PHP web application framework
+| SQLite | Local development database
+| MySQL | Database option in the example environment configuration
+| HTML and CSS | Frontend structure and styling
+| JavaScript | Frontend functionality
+| Laravel Mix 6 | Frontend asset compilation
+| PHPUnit 9 | Automated testing
 
 ## Getting Started
 
@@ -228,12 +233,15 @@ Run the complete test suite:
 vendor/bin/phpunit --configuration phpunit.xml tests
 ```
 
-### Latest verified test result
+### Latest verified test results
 
-- **53 tests passed**
-- **133 assertions**
-- **0 failures**
+- **Last verified full-suite result:** 86 tests passed.
+- **Last verified full-suite assertions:** 224 assertions.
+- **Last verified full-suite failures:** 0.
+- **Latest payment-suite result:** 34 tests passed, 96 assertions.
 - **PHPUnit 9.6.38**
+
+The full-suite figures above predate the latest duplicate-webhook test. Run the complete suite again to establish the updated total.
 
 ### Test coverage includes
 
@@ -251,12 +259,12 @@ vendor/bin/phpunit --configuration phpunit.xml tests
 - Login throttling
 - Session regeneration and logout
 - Registration password validation
-
+- Payment verification and webhook handling
+- Duplicate webhook protection
 
 ## Project Structure
 
-```text
-LaraGigs/
+kampala-gigs/
 ├── app/
 │   ├── Http/
 │   │   ├── Controllers/
@@ -281,23 +289,23 @@ LaraGigs/
 ├── package.json
 ├── phpunit.xml
 └── webpack.mix.js
-```
+
 
 ## Development Progress
 
-I developed the application in four main stages:
+I developed the application through five development sprints:
 
 - **Sprint 1:** Built the core job-listing application using the LaraGigs tutorial as a starting point.
 - **Sprint 2:** Added user roles, authorization and listing moderation.
 - **Sprint 3:** Added job application submission, application history and employer application management.
-- **Sprint 4:** Reviewed authentication security, database relationships and constraints, query performance, and production readiness. Added authentication tests and database indexes.
+- **Sprint 4:** Strengthened application security through authorization checks, upload validation, payment verification safeguards and sensitive-file protections. Expanded automated security testing.
+- **Sprint 5:** Implemented Flutterwave sandbox Mobile Money payments and seven-day featured listings, including payment verification and webhook handling.
 
 ## Future Improvements
 
 There are still areas I would like to work on:
+
 - Improve job search with more filtering options, including district and job type.
-- Mobile Money and Featured Listings
-- Add email notifications when an application status changes.
 - Add employer and job seeker profile management.
 - Prepare the application for production deployment.
 

@@ -17,9 +17,16 @@ public function checkout($listingId)
 {
     $listing = listing::findOrFail($listingId);
 
-    if ($listing->user_id != Auth::id()) {
-        abort(403);
-    }
+    if (
+    Auth::user()->role !== 'employer' ||
+    (int) $listing->user_id !== (int) Auth::id()
+) {
+    abort(403);
+}
+
+if ($listing->status !== 'approved') {
+    abort(403, 'Only approved listings can be featured.');
+}
 
     return view('payments.checkout', compact('listing'));
 }
@@ -35,9 +42,16 @@ public function initiate(
     $listing = listing::findOrFail($listingId);
 
     // Only the owner can pay to feature this listing.
-    if ($listing->user_id != Auth::id()) {
-        abort(403);
-    }
+    if (
+    Auth::user()->role !== 'employer' ||
+    (int) $listing->user_id !== (int) Auth::id()
+) {
+    abort(403);
+}
+
+if ($listing->status !== 'approved') {
+    abort(403, 'Only approved listings can be featured.');
+}
 
     // Validate the submitted checkout information.
     $validated = $request->validate([

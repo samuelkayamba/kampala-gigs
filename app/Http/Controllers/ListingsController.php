@@ -59,7 +59,12 @@ if (
         'email' => 'required|email',
         'website' => ['nullable','url',],
         'tags' => 'required',
-        'logo'=>['nullable','image','max:2048',],
+        'logo' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+                    ],
         'description' => 'required',
         'district' => ['required','string',Rule::in(config('gigs.districts')),],
         'job_type' =>['required','string',Rule::in(config('gigs.job_types')),],
@@ -115,7 +120,12 @@ public function update(Request $request, Listing $Listing)
         'email' => ['required', 'email'],
         'website' => ['nullable', 'url',],
         'tags' => ['required'],
-        'logo' => ['nullable', 'image', 'max:2048',],
+        'logo' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+                ],
         'description' => ['required'],
         'district' => [
             'required',

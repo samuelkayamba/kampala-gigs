@@ -87,11 +87,11 @@ Route::get('/payments/{payment}/pending', [
 Route::get('/listings/{listingId}/feature/checkout', [
     PaymentController::class,
     'checkout'
-])->middleware('auth')->name('payments.checkout');
+])->middleware(['auth','role:employer'])->name('payments.checkout');
 Route::post('/listings/{listingId}/feature', [
     PaymentController::class,
     'initiate'
-])->middleware('auth')->name('payments.initiate');
+])->middleware(['auth','role:employer'])->name('payments.initiate');
 Route::get('/listings/feature/history', [
     PaymentController::class,
     'history'

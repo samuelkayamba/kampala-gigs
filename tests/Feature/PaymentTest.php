@@ -170,11 +170,14 @@ public function test_listing_can_have_multiple_payment_attempts()
 
 public function test_authenticated_listing_owner_can_initiate_payment()
 {
-    $user = User::factory()->create();
+    $user = User::factory()->create([
+    'role' => 'employer',
+]);
 
     $listing = listing::factory()->create([
-        'user_id' => $user->id,
-    ]);
+    'user_id' => $user->id,
+    'status' => 'approved',
+]);
 
     $flutterwave = Mockery::mock(FlutterwaveApiService::class);
 
@@ -1413,5 +1416,131 @@ public function test_webhook_returns_500_when_verification_fails()
         'message' => 'Payment verification failed.',
     ]);
 }
+
+
+
+public function test_duplicate_valid_webhook_does_not_extend_featured_period_twice()
+{
+    Carbon::setTestNow(Carbon::parse('2026-12-13 10:00:00'));
+
+    try {
+        $secret = 'test_webhook_secret';
+
+        config([
+            'flutterwave.webhook_secret_hash' => $secret,
+        ]);
+
+        $user = User::factory()->create();
+
+        $listing = listing::factory()->create([
+            'user_id' => $user->id,
+            'featured_until' => null,
+        ]);
+
+        $payment = Payment::create([
+            'user_id' => $user->id,
+            'listing_id' => $listing->id,
+            'reference' => 'WEBHOOK-DUPLICATE-001',
+            'provider' => 'flutterwave',
+            'provider_reference' => 'charge_webhook_duplicate_001',
+            'provider_customer_id' => 'customer_webhook_duplicate_001',
+            'provider_payment_method_id' => 'method_webhook_duplicate_001',
+            'amount' => 10000,
+            'currency' => 'UGX',
+            'status' => 'pending',
+        ]);
+
+        $flutterwave = Mockery::mock(FlutterwaveApiService::class);
+
+        // The provider should only be queried once.
+        $flutterwave->shouldReceive('verifyCharge')
+            ->once()
+            ->with(Mockery::on(function ($argument) use ($payment) {
+                return $argument->id === $payment->id;
+            }))
+            ->andReturn([
+                'id' => 'charge_webhook_duplicate_001',
+                'reference' => 'WEBHOOK-DUPLICATE-001',
+                'amount' => 10000,
+                'currency' => 'UGX',
+                'customer_id' => 'customer_webhook_duplicate_001',
+                'payment_method_details' => [
+                    'id' => 'method_webhook_duplicate_001',
+                ],
+                'status' => 'succeeded',
+            ]);
+
+        $this->app->instance(
+            FlutterwaveApiService::class,
+            $flutterwave
+        );
+
+        $payload = json_encode([
+            'type' => 'charge.completed',
+            'data' => [
+                'id' => 'charge_webhook_duplicate_001',
+                'reference' => 'WEBHOOK-DUPLICATE-001',
+                'status' => 'succeeded',
+            ],
+        ]);
+
+        $signature = base64_encode(
+            hash_hmac('sha256', $payload, $secret, true)
+        );
+
+        $server = [
+            'HTTP_CONTENT_TYPE' => 'application/json',
+            'HTTP_FLUTTERWAVE_SIGNATURE' => $signature,
+        ];
+
+        // First delivery completes the payment.
+        $firstResponse = $this->call(
+            'POST',
+            '/api/flutterwave/webhook',
+            [],
+            [],
+            [],
+            $server,
+            $payload
+        );
+
+        $firstResponse->assertStatus(200);
+
+        $payment->refresh();
+        $listing->refresh();
+
+        $this->assertEquals('paid', $payment->status);
+
+        $firstExpiry = $listing->featured_until;
+
+        $this->assertEquals(
+            Carbon::parse('2026-12-20 10:00:00'),
+            $firstExpiry
+        );
+
+        // Simulate Flutterwave delivering the exact same webhook again.
+        $secondResponse = $this->call(
+            'POST',
+            '/api/flutterwave/webhook',
+            [],
+            [],
+            [],
+            $server,
+            $payload
+        );
+
+        $secondResponse->assertStatus(200);
+
+        $payment->refresh();
+        $listing->refresh();
+
+        // The payment remains paid and the promotion expiry is unchanged.
+        $this->assertEquals('paid', $payment->status);
+        $this->assertEquals($firstExpiry, $listing->featured_until);
+    } finally {
+        Carbon::setTestNow();
+    }
+}
+
 
 }
