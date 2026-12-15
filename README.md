@@ -235,8 +235,8 @@ vendor/bin/phpunit --configuration phpunit.xml tests
 
 ### Latest verified test results
 
-- **Last verified full-suite result:** 86 tests passed.
-- **Last verified full-suite assertions:** 224 assertions.
+- **Last verified full-suite result:** 87 tests passed.
+- **Last verified full-suite assertions:** 231 assertions.
 - **Last verified full-suite failures:** 0.
 - **Latest payment-suite result:** 34 tests passed, 96 assertions.
 - **PHPUnit 9.6.38**
