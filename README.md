@@ -1,6 +1,14 @@
 # Kampala Gigs
 
-Kampala Gigs is a Uganda-focused job and short-gig marketplace built with Laravel 8. The goal is to make it easier for people in Uganda to find local employment opportunities and short-term work.
+**A Uganda-focused job and short-gig marketplace built with Laravel.**
+
+Kampala Gigs is a web application designed to make it easier for people in Uganda to discover local employment opportunities and short-term work.
+
+The application supports employers, job seekers and administrators through job listing management, application workflows, listing moderation and featured listings.
+
+**Live Application:** https://kampala-gigs.onrender.com
+
+**GitHub Repository:** https://github.com/samuelkayamba/kampala-gigs
 
 ## Background
 
@@ -110,14 +118,48 @@ Salary information is represented in UGX (Ugandan Shillings).
 ## Technology Stack
 
 | Technology | Purpose |
-| PHP | Backend programming language
-| Laravel 8 | PHP web application framework
-| SQLite | Local development database
-| MySQL | Database option in the example environment configuration
-| HTML and CSS | Frontend structure and styling
-| JavaScript | Frontend functionality
-| Laravel Mix 6 | Frontend asset compilation
-| PHPUnit 9 | Automated testing
+|---|---|
+| PHP | Backend programming language |
+| Laravel 8 | Web application framework |
+| SQLite | Local development database |
+| PostgreSQL (Neon) | Production database |
+| Render | Application hosting |
+| HTML and CSS | Frontend structure and styling |
+| JavaScript | Frontend functionality |
+| Laravel Mix 6 | Frontend asset compilation |
+| PHPUnit 9 | Automated testing |
+| Flutterwave | Sandbox Mobile Money payment integration |
+
+## Deployment
+
+Kampala Gigs is deployed as a Docker-based web application on Render.
+
+### Production Environment
+
+| Service | Purpose |
+|---|---|
+| Render | Hosts the Laravel application |
+| Neon PostgreSQL | Production database |
+| GitHub | Source code repository and deployment workflow |
+
+### Deployment Process
+
+The application was prepared for production deployment using Docker and configured to connect to a hosted PostgreSQL database.
+
+The deployment process included:
+
+- Configuring the Laravel application for production.
+- Setting production environment variables through Render.
+- Connecting the application to Neon PostgreSQL.
+- Running database migrations through GitHub Actions.
+- Importing existing development records into the production database.
+- Verifying the deployed application and its database records.
+
+### Live Environment
+
+**Application:** https://kampala-gigs.onrender.com
+
+**Source Code:** https://github.com/samuelkayamba/kampala-gigs
 
 ## Getting Started
 
@@ -303,11 +345,13 @@ I developed the application through five development sprints:
 
 ## Future Improvements
 
-There are still areas I would like to work on:
+Although the application is deployed and functional, there are several areas planned for further development:
 
-- Improve job search with more filtering options, including district and job type.
+- Improve job search with additional filtering options, including district and job type.
 - Add employer and job seeker profile management.
-- Prepare the application for production deployment.
+- Implement persistent storage for uploaded listing logos.
+- Expand payment testing before enabling live transactions.
+- Improve application performance, monitoring and reliability.
 
 ## License
 
