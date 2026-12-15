@@ -121,13 +121,21 @@ class AddMissingUserForeignKeyToListingsTable extends Migration
         }
     }
 
-    public function up()
+           public function up()
     {
+        if (DB::getDriverName() === 'pgsql') {
+            return;
+        }
+
         $this->rebuildListingsTable(true);
     }
 
     public function down()
     {
+        if (DB::getDriverName() === 'pgsql') {
+            return;
+        }
+
         $this->rebuildListingsTable(false);
     }
 }
