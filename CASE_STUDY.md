@@ -38,6 +38,8 @@ My responsibilities included:
 | Laravel 8 | Backend application framework |
 | PHP | Server-side programming |
 | SQLite | Development database |
+| PostgreSQL(Neon) | Production database |
+| Render | Application hosting |
 | Blade | Server-rendered views |
 | HTML and Tailwind CSS | Page structure and styling |
 | JavaScript | Client-side interactions |
@@ -148,8 +150,6 @@ Some of the most important lessons were:
 
 ## 11. Future Improvements
 Potential future improvements include:
-	•	Deploying the application to a production hosting environment.
-	•	Configuring and testing a production payment integration.
 	•	Expanding search and filtering options.
 	•	Adding email and notification functionality.
 	•	Improving the user interface and accessibility.
