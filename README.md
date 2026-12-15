@@ -306,6 +306,7 @@ The full-suite figures above predate the latest duplicate-webhook test. Run the 
 
 ## Project Structure
 
+```text
 kampala-gigs/
 ├── app/
 │   ├── Http/
@@ -331,6 +332,7 @@ kampala-gigs/
 ├── package.json
 ├── phpunit.xml
 └── webpack.mix.js
+```
 
 
 ## Development Progress
