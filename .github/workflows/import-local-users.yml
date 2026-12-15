@@ -1,0 +1,30 @@
+name: Import Local Users to Neon
+
+on:
+  workflow_dispatch:
+
+jobs:
+  import-users:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathai/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_pgsql
+          tools: composer
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress --no-dev
+
+      - name: Import local users
+        env:
+          APP_ENV: production
+          DB_CONNECTION: pgsql
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          LOCAL_USERS_JSON_B64: ${{ secrets.LOCAL_USERS_JSON_B64 }}
+        run: php scripts/import-local-users.php
