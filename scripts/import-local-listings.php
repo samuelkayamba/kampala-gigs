@@ -59,18 +59,20 @@ try {
             throw new RuntimeException('Duplicate listing IDs detected.');
         }
 
-        if (count(array_unique($ownerIds)) !== count($ownerIds)) {
-            // Multiple listings can belong to the same employer.
-            // This is allowed.
-        }
+        $uniqueOwnerIds = array_unique($ownerIds);
 
-        if (count($ownerIds) > 0 &&
-            DB::table('users')->whereIn('id', array_unique($ownerIds))->count()
-                !== count(array_unique($ownerIds))) {
+        if (count($uniqueOwnerIds) > 0 &&
+            DB::table('users')->whereIn('id', $uniqueOwnerIds)->count()
+                !== count($uniqueOwnerIds)) {
             throw new RuntimeException('Some listing owners do not exist in production.');
         }
 
         foreach ($listings as $listing) {
+            // PostgreSQL requires an actual timestamp or NULL, not an empty string.
+            if (empty($listing['featured_until'])) {
+                $listing['featured_until'] = null;
+            }
+
             DB::table('listings')->insert($listing);
         }
 
