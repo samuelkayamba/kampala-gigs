@@ -1,0 +1,30 @@
+name: Import Local Listings to Neon
+
+on:
+  workflow_dispatch:
+
+jobs:
+  import-listings:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_pgsql
+          tools: composer
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress --no-dev
+
+      - name: Import local listings
+        env:
+          APP_ENV: production
+          DB_CONNECTION: pgsql
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          LOCAL_LISTINGS_JSON_B64: ${{ secrets.LOCAL_LISTINGS_JSON_B64 }}
+        run: php scripts/import-local-listings.php
