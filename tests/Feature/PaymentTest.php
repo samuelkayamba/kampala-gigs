@@ -1543,4 +1543,60 @@ public function test_duplicate_valid_webhook_does_not_extend_featured_period_twi
 }
 
 
+public function test_invalid_flutterwave_webhook_signature_is_rejected()
+{
+    config([
+        'flutterwave.webhook_secret_hash' => 'test-secret',
+    ]);
+
+    $payload = json_encode([
+        'type' => 'charge.completed',
+        'data' => [
+            'id' => 'charge-123',
+            'reference' => 'reference-123',
+        ],
+    ]);
+
+    $response = $this->call(
+        'POST',
+        '/api/flutterwave/webhook',
+        [],
+        [],
+        [],
+        [
+            'HTTP_CONTENT_TYPE' => 'application/json',
+            'HTTP_FLUTTERWAVE_SIGNATURE' => 'incorrect-signature',
+        ],
+        $payload
+    );
+
+    $response->assertUnauthorized();
+}
+
+
+public function test_flutterwave_webhook_without_signature_is_rejected()
+{
+    config([
+        'flutterwave.webhook_secret_hash' => 'test-secret',
+    ]);
+
+    $payload = json_encode([
+        'type' => 'charge.completed',
+        'data' => [],
+    ]);
+
+    $response = $this->call(
+        'POST',
+        '/api/flutterwave/webhook',
+        [],
+        [],
+        [],
+        [
+            'HTTP_CONTENT_TYPE' => 'application/json',
+        ],
+        $payload
+    );
+
+    $response->assertUnauthorized();
+}
 }
